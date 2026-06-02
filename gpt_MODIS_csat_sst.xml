@@ -1,0 +1,314 @@
+<graph id="firstGraph">
+   <version>1.0</version>
+
+    <node id="Read_chl">
+    <operator>Read</operator>
+    <sources/>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <file>${filechl}</file>
+    </parameters>
+    </node>
+
+     <node id="BandMaths_chl">
+       <operator>BandMaths</operator>
+       <sources>
+           <sourceProduct refid="Read_chl"/>
+       </sources>
+       <parameters>
+           <targetBands>
+           	<targetBand>
+                   <name>rrs_412</name>
+                   <expression>Rrs_412</expression>
+                   <description></description>
+                   <type>float32</type>
+                   <noDataValue>NaN</noDataValue>
+               </targetBand>
+           	<targetBand>
+                   <name>rrs_443</name>
+                   <expression>Rrs_443</expression>
+                   <description></description>
+                   <type>float32</type>
+                   <noDataValue>NaN</noDataValue>
+               </targetBand>
+           	<targetBand>
+                   <name>rrs_469</name>
+                   <expression>Rrs_469</expression>
+                   <description></description>
+                   <type>float32</type>
+                   <noDataValue>NaN</noDataValue>
+               </targetBand>               
+           	<targetBand>
+                   <name>rrs_488</name>
+                   <expression>Rrs_488</expression>
+                   <description></description>
+                   <type>float32</type>
+                   <noDataValue>NaN</noDataValue>
+               </targetBand>
+           	<targetBand>
+                   <name>rrs_531</name>
+                   <expression>Rrs_531</expression>
+                   <description></description>
+                   <type>float32</type>
+                   <noDataValue>NaN</noDataValue>
+               </targetBand>
+           	<targetBand>
+                   <name>rrs_547</name>
+                   <expression>Rrs_547</expression>
+                   <description></description>
+                   <type>float32</type>
+                   <noDataValue>NaN</noDataValue>
+               </targetBand>
+           	<targetBand>
+                   <name>rrs_555</name>
+                   <expression>Rrs_555</expression>
+                   <description></description>
+                   <type>float32</type>
+                   <noDataValue>NaN</noDataValue>
+               </targetBand>
+           	<targetBand>
+                   <name>rrs_645</name>
+                   <expression>Rrs_645</expression>
+                   <description></description>
+                   <type>float32</type>
+                   <noDataValue>NaN</noDataValue>
+               </targetBand>
+           	<targetBand>
+                   <name>rrs_667</name>
+                   <expression>Rrs_667</expression>
+                   <description></description>
+                   <type>float32</type>
+                   <noDataValue>NaN</noDataValue>
+               </targetBand>
+           	<targetBand>
+                   <name>rrs_678</name>
+                   <expression>Rrs_678</expression>
+                   <description></description>
+                   <type>float32</type>
+                   <noDataValue>NaN</noDataValue>
+               </targetBand>
+           	<targetBand>
+                   <name>kd_490</name>
+                   <expression>Kd_490</expression>
+                   <description></description>
+                   <type>float32</type>
+                   <noDataValue>NaN</noDataValue>
+               </targetBand>                                                                           
+               <targetBand>
+                   <name>cldice_chl</name>
+                   <expression>l2_flags.CLDICE</expression>
+                   <description></description>
+                   <type>int32</type>
+                   <noDataValue>NaN</noDataValue>
+               </targetBand>
+               <targetBand>
+                   <name>chlfail_chl</name>
+                   <expression>l2_flags.CHLFAIL</expression>
+                   <description></description>
+                   <type>int32</type>
+                   <noDataValue>NaN</noDataValue>
+               </targetBand>
+               <targetBand>
+                   <name>land_chl</name>
+                   <expression>l2_flags.LAND</expression>
+                   <description></description>
+                   <type>int32</type>
+                   <noDataValue>NaN</noDataValue>
+               </targetBand>
+               <targetBand>
+                   <name>bowtiedel_chl</name>
+                   <expression>l2_flags.BOWTIEDEL</expression>
+                   <description></description>
+                   <type>int32</type>
+                   <noDataValue>NaN</noDataValue>
+               </targetBand>
+               <targetBand>
+                   <name>straylight_chl</name>
+                   <expression>l2_flags.STRAYLIGHT</expression>
+                   <description></description>
+                   <type>int32</type>
+                   <noDataValue>NaN</noDataValue>
+               </targetBand>
+               <targetBand>
+                   <name>orig_chl</name>
+                   <expression>chlor_a</expression>
+                   <description></description>
+                   <type>float32</type>
+                   <validExpression></validExpression>
+                   <noDataValue>NaN</noDataValue>
+               </targetBand>
+               <targetBand>
+                   <name>orig_par</name>
+                   <expression>par</expression>
+                   <description></description>
+                   <type>float32</type>
+                   <validExpression></validExpression>
+                   <noDataValue>NaN</noDataValue>
+               </targetBand>
+               <targetBand>
+                   <name>orig_poc</name>
+                   <expression>poc</expression>
+                   <description></description>
+                   <type>float32</type>
+                   <validExpression></validExpression>
+                   <noDataValue>NaN</noDataValue>
+               </targetBand>
+               <targetBand>
+                   <name>chl</name>
+                   <expression>if chlor_a &gt; 30 or chlor_a &lt; 0.06 then NaN else chlor_a</expression>
+                   <description></description>
+                   <type>float32</type>
+                   <validExpression></validExpression>
+                   <noDataValue>NaN</noDataValue>
+               </targetBand>
+           </targetBands>
+       </parameters>
+   </node>
+
+   <node id="Read_sst">
+   <operator>Read</operator>
+   <sources/>
+   <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+     <file>${filesst}</file>
+   </parameters>
+   </node>
+
+    <node id="BandMaths_sst">
+      <operator>BandMaths</operator>
+      <sources>
+          <sourceProduct refid="Read_sst"/>
+      </sources>
+      <parameters>
+          <targetBands>
+              <targetBand>
+                  <name>cldice_sst</name>
+                  <expression>l2_flags.CLDICE</expression>
+                  <description></description>
+                  <type>int32</type>
+                  <noDataValue>NaN</noDataValue>
+              </targetBand>
+              <targetBand>
+                  <name>bad_sst</name>
+                  <expression>qual_sst</expression>
+                  <description></description>
+                  <type>int32</type>
+                  <noDataValue>NaN</noDataValue>
+              </targetBand>
+              <targetBand>
+                  <name>land_sst</name>
+                  <expression>l2_flags.LAND</expression>
+                  <description></description>
+                  <type>int32</type>
+                  <noDataValue>NaN</noDataValue>
+              </targetBand>
+              <targetBand>
+                  <name>bowtiedel_sst</name>
+                  <expression>l2_flags.BOWTIEDEL</expression>
+                  <description></description>
+                  <type>int32</type>
+                  <noDataValue>NaN</noDataValue>
+              </targetBand>
+              <targetBand>
+                  <name>straylight_sst</name>
+                  <expression>l2_flags.STRAYLIGHT</expression>
+                  <description></description>
+                  <type>int32</type>
+                  <noDataValue>NaN</noDataValue>
+              </targetBand>
+              <targetBand>
+                  <name>orig_sst</name>
+                  <expression>sst</expression>
+                  <description></description>
+                  <type>float32</type>
+                  <validExpression></validExpression>
+                  <noDataValue>NaN</noDataValue>
+              </targetBand>
+              <targetBand>
+                  <name>sst</name>
+                  <expression>if sst &gt; 30 or sst &lt; 0 then NaN else sst</expression>
+                  <description></description>
+                  <type>float32</type>
+                  <validExpression></validExpression>
+                  <noDataValue>NaN</noDataValue>
+              </targetBand>
+          </targetBands>
+      </parameters>
+  </node>
+
+
+
+
+
+  <node id="CollocateNode">
+      <operator>Collocate</operator>
+      <sources>
+          <sourceProduct refid="BandMaths_chl"/>>
+          <sourceProduct.1 refid="BandMaths_sst"/>>
+      </sources>
+      <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+          <targetProductType>COLLOCATED</targetProductType>
+          <!-- <renameMasterComponents>true</renameMasterComponents>
+          <renameDependentComponents>true</renameDependentComponents>
+          <masterComponentPattern>${referenceComponentPattern}</masterComponentPattern>
+          <dependentComponentPattern>${dependentComponentPattern}</dependentComponentPattern> -->
+          <resamplingType>NEAREST_NEIGHBOUR</resamplingType>
+      </parameters>
+  </node>
+
+  <node id="Reproject">
+    <operator>Reproject</operator>
+    <sources>
+      <sourceProduct refid="CollocateNode"/>
+    </sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+    <crs>PROJCS["Mercator_1SP / World Geodetic System 1984",GEOGCS["World Geodetic System 1984",DATUM["World Geodetic System 1984",SPHEROID["WGS 84", 6378137.0, 298.257223563, AUTHORITY["EPSG","7030"]],AUTHORITY["EPSG","6326"]],PRIMEM["Greenwich", 0.0, AUTHORITY["EPSG","8901"]],UNIT["degree", 0.017453292519943295],AXIS["Geodetic longitude", EAST],AXIS["Geodetic latitude", NORTH]],PROJECTION["Mercator_1SP"],PARAMETER["latitude_of_origin", 0.0],PARAMETER["central_meridian", 0.0],PARAMETER["scale_factor", 1.0],PARAMETER["false_easting", 0.0],PARAMETER["false_northing", 0.0],UNIT["m", 1.0],AXIS["Easting", EAST],AXIS["Northing", NORTH]]</crs>
+      <resampling>Nearest</resampling>
+      <referencePixelX/>
+      <referencePixelY/>
+      <easting/>
+      <northing/>
+      <orientation/>
+      <pixelSizeX/>
+      <pixelSizeY/>
+      <width/>
+      <height/>
+      <tileSizeX/>
+      <tileSizeY/>
+      <orthorectify>false</orthorectify>
+      <elevationModelName/>
+      <noDataValue>NaN</noDataValue>
+      <includeTiePointGrids>true</includeTiePointGrids>
+      <addDeltaBands>false</addDeltaBands>
+    </parameters>
+  </node>
+
+  <!-- <node id="Subset">
+    <operator>Subset</operator>
+    <sources>
+      <sourceProduct refid="Reproject"/>
+    </sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <sourceBands/>
+      <region>0,0,0,0</region>
+      <referenceBand/>
+      <geoRegion>POLYGON ((${east} ${north}, ${west} ${north}, ${west} ${south}, ${east} ${south}, ${east} ${north}))</geoRegion>
+      <subSamplingX>1</subSamplingX>
+      <subSamplingY>1</subSamplingY>
+      <fullSwath>false</fullSwath>
+      <tiePointGridNames/>
+      <copyMetadata>true</copyMetadata>
+    </parameters>
+  </node> -->
+
+    <node id="Write">
+      <operator>Write</operator>
+      <sources>
+        <sourceProduct refid="Reproject"/> 
+        <source>CollocateNode</source>
+      </sources>
+      <parameters>
+        <file>${ofile}</file>
+        <formatName>NetCDF4-CF</formatName>
+      </parameters>
+    </node>
+
+</graph>

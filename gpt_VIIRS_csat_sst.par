@@ -1,0 +1,7 @@
+east=-64.1
+west=-65.1
+north=-42.45
+south=-43
+
+referenceComponentPattern=${ORIGINAL_NAME}_chl
+dependentComponentPattern=${ORIGINAL_NAME}_sst

@@ -1,0 +1,93 @@
+<graph id="paceGraph">
+   <version>1.0</version>
+
+   <node id="Read_pace">
+      <operator>Read</operator>
+      <sources/>
+      <parameters>
+         <file>${filepace}</file>
+      </parameters>
+   </node>
+
+   <node id="BandMaths_pace">
+      <operator>BandMaths</operator>
+      <sources>
+         <sourceProduct refid="Read_pace"/>
+      </sources>
+      <parameters>
+         <targetBands>
+            <!-- Flags con nombres idénticos a MODIS/VIIRS -->
+            <targetBand>
+               <name>cldice_chl_M</name>
+               <expression>l2_flags.CLDICE</expression>
+               <type>int32</type>
+               <noDataValue>NaN</noDataValue>
+            </targetBand>
+            <targetBand>
+               <name>chlfail_chl_M</name>
+               <expression>l2_flags.CHLFAIL</expression>
+               <type>int32</type>
+               <noDataValue>NaN</noDataValue>
+            </targetBand>
+            <targetBand>
+               <name>land_chl_M</name>
+               <expression>l2_flags.LAND</expression>
+               <type>int32</type>
+               <noDataValue>NaN</noDataValue>
+            </targetBand>
+            <targetBand>
+               <name>bowtiedel_chl_M</name>
+               <expression>l2_flags.BOWTIEDEL</expression>
+               <type>int32</type>
+               <noDataValue>NaN</noDataValue>
+            </targetBand>
+            <targetBand>
+               <name>straylight_chl_M</name>
+               <expression>l2_flags.STRAYLIGHT</expression>
+               <type>int32</type>
+               <noDataValue>NaN</noDataValue>
+            </targetBand>
+            <!-- Clorofila original -->
+            <targetBand>
+               <name>orig_chl_M</name>
+               <expression>chlor_a</expression>
+               <type>float32</type>
+               <noDataValue>NaN</noDataValue>
+            </targetBand>
+            <!-- Clorofila filtrada -->
+            <targetBand>
+               <name>chl_M</name>
+               <expression>if chlor_a &gt; 30 or chlor_a &lt; 0.01 then NaN else chlor_a</expression>
+               <type>float32</type>
+               <noDataValue>NaN</noDataValue>
+            </targetBand>
+         </targetBands>
+      </parameters>
+   </node>
+
+   <node id="Reproject">
+      <operator>Reproject</operator>
+      <sources>
+         <sourceProduct refid="BandMaths_pace"/>
+      </sources>
+      <parameters>
+         <crs>PROJCS["Mercator_1SP / World Geodetic System 1984",GEOGCS["World Geodetic System 1984",DATUM["World Geodetic System 1984",SPHEROID["WGS 84", 6378137.0, 298.257223563, AUTHORITY["EPSG","7030"]],AUTHORITY["EPSG","6326"]],PRIMEM["Greenwich", 0.0, AUTHORITY["EPSG","8901"]],UNIT["degree", 0.017453292519943295],AXIS["Geodetic longitude", EAST],AXIS["Geodetic latitude", NORTH]],PROJECTION["Mercator_1SP"],PARAMETER["latitude_of_origin", 0.0],PARAMETER["central_meridian", 0.0],PARAMETER["scale_factor", 1.0],PARAMETER["false_easting", 0.0],PARAMETER["false_northing", 0.0],UNIT["m", 1.0],AXIS["Easting", EAST],AXIS["Northing", NORTH]]</crs>
+         <resampling>Nearest</resampling>
+         <noDataValue>NaN</noDataValue>
+         <includeTiePointGrids>true</includeTiePointGrids>
+         <addDeltaBands>false</addDeltaBands>
+      </parameters>
+   </node>
+
+   <node id="Write">
+      <operator>Write</operator>
+      <sources>
+         <sourceProduct refid="Reproject"/>
+      </sources>
+      <parameters>
+         <file>${ofile}</file>
+         <formatName>NetCDF4-CF</formatName>
+      </parameters>
+   </node>
+
+</graph>
